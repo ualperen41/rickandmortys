@@ -1,97 +1,132 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Rick and Morty App
 
-# Getting Started
+[The Rick and Morty API](https://rickandmortyapi.com/) verilerini kullanarak geliştirilmiş, **React Native** ve **TypeScript** tabanlı mobil uygulama. Karakterleri, lokasyonları ve bölümleri listeleyebilir, arayabilir, filtreleyebilir ve detay sayfalarını inceleyebilirsiniz.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Ekran Görüntüleri
 
-## Step 1: Start Metro
+![](./rickandmotyhy.gif)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Özellikler
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **Karakterler (Characters)**
+  - 2 sütunlu grid görünümü ve sayfalama (infinite scroll)
+  - İsim bazlı arama
+  - Durum (_Status_) ve cinsiyet (_Gender_) kriterlerine göre filtreleme ve filtre sıfırlama
+  - Karakter detay ekranı (durum, tür, cinsiyet, köken, lokasyon, yer aldığı bölüm sayısı)
+- **Lokasyonlar (Locations)**
+  - Lokasyon listesi ve isim bazlı arama
+  - Tür (_Type_) ve boyut (_Dimension_) kriterlerine göre filtreleme
+  - Lokasyon detay ekranı ve lokasyonda yaşayan karakterlerin (_Notable Residents_) listelenmesi
+- **Bölümler (Episodes)**
+  - Bölüm listesi ve isim bazlı arama
+  - Sezon bazlı filtreleme
+  - Bölüm detay ekranı (yayın tarihi, bölüm kodu ve bölümde yer alan karakterler)
+- **Ayarlar (Settings)**
+  - Yüklü karakter, lokasyon ve bölüm sayılarının özet görünümü
+  - Tüm ekranlardaki aktif arama/filtreleri tek dokunuşla sıfırlama ve verileri yenileme
+  - The Rick and Morty API ve dokümantasyon bağlantıları ile uygulama sürüm/teknoloji bilgileri
+- **Navigasyon**
+  - Alt sekme menüsü (Bottom Tab Navigator) ve detay/filtre sayfaları için Native Stack Navigator
 
-```sh
-# Using npm
-npm start
+## Kullanılan Teknolojiler
 
-# OR using Yarn
-yarn start
+| Kategori       | Teknoloji                                                                                     |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| Framework      | React Native `0.87.1`, React `19.2.3`                                                         |
+| Dil            | TypeScript `6.0.3`                                                                            |
+| Durum Yönetimi | Redux Toolkit (`@reduxjs/toolkit`), React Redux                                               |
+| Navigasyon     | `@react-navigation/native`, `@react-navigation/bottom-tabs`, `@react-navigation/native-stack` |
+| Ağ / HTTP      | Axios                                                                                         |
+| İkonlar & SVG  | `iconsax-react-nativejs`, `react-native-svg`                                                  |
+| API            | [The Rick and Morty API](https://rickandmortyapi.com/api)                                     |
+
+## Proje Yapısı
+
+```text
+src/
+├── assets/          # Görseller
+├── components/      # Yeniden kullanılabilir UI ve kart bileşenleri
+│   ├── characters/
+│   ├── episodes/
+│   ├── locations/
+│   ├── navigaton/
+│   └── ui/          # Avatar, Button, Row, SearchBar, Spinner
+├── model/           # TypeScript arayüzleri ve state modelleri
+│   ├── data/
+│   └── ui/
+├── navigation/      # Root Stack ve Bottom Tab navigasyon tanımları
+├── screens/         # Uygulama ekranları (liste, detay ve filtre ekranları)
+│   ├── characters/
+│   ├── episodes/
+│   ├── locations/
+│   └── settings/
+├── service/         # Axios istemcisi, HTTP yardımcıları ve endpoint tanımları
+├── store/           # Redux store, slice'lar ve async thunk aksiyonları
+│   ├── actions/
+│   └── slices/
+├── styles/          # Ortak ekran stilleri
+├── theme/           # Renk paleti
+└── utils/           # Route adları ve sabitler
 ```
 
-## Step 2: Build and run your app
+## Kurulum ve Çalıştırma
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### Gereksinimler
 
-### Android
+- **Node.js** `>= 22.11.0`
+- **npm** veya **Yarn**
+- **iOS için:** macOS, Xcode ve CocoaPods (`bundle`)
+- **Android için:** Android Studio, Android SDK ve Emülatör (veya fiziksel cihaz)
 
-```sh
-# Using npm
+React Native geliştirme ortamınız hazır değilse resmi [Environment Setup](https://reactnative.dev/docs/set-up-your-environment) rehberini takip edebilirsiniz.
+
+### 1. Projeyi Klonlayın ve Bağımlılıkları Yükleyin
+
+```bash
+git clone https://github.com/<kullanici-adin>/RickAndMorty.git
+cd RickAndMorty
+npm install
+```
+
+### 2. iOS Bağımlılıklarını Kurun (Yalnızca macOS / iOS)
+
+```bash
+bundle install
+cd ios && bundle exec pod install && cd ..
+```
+
+### 3. Metro Sunucusunu Başlatın
+
+```bash
+npm start
+```
+
+### 4. Uygulamayı Çalıştırın
+
+Yeni bir terminal sekmesinde hedef platformu başlatın:
+
+```bash
+# Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# iOS
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Kullanılabilir Komutlar
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+| Komut             | Açıklama                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| `npm start`       | Metro geliştirme sunucusunu başlatır                       |
+| `npm run android` | Uygulamayı Android emülatör/cihazında derler ve çalıştırır |
+| `npm run ios`     | Uygulamayı iOS simülatör/cihazında derler ve çalıştırır    |
+| `npm run lint`    | ESLint ile kod kontrolü yapar                              |
+| `npm test`        | Jest testlerini çalıştırır                                 |
 
-## Step 3: Modify your app
+## API Kaynağı
 
-Now that you have successfully run the app, let's make changes!
+Bu projedeki tüm karakter, lokasyon ve bölüm verileri ücretsiz ve açık kaynaklı [The Rick and Morty API](https://rickandmortyapi.com/) üzerinden sağlanmaktadır.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Lisans
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Bu proje eğitim ve portföy amaçlı geliştirilmiştir.
